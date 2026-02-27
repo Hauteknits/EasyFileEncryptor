@@ -1,4 +1,5 @@
 import * as openpgp from "../node_modules/openpgp/dist/openpgp.mjs";
+import {MaybeStream} from "openpgp";
 
 const publicKey : string = `-----BEGIN PGP PUBLIC KEY BLOCK-----
 
@@ -16,21 +17,21 @@ Dwc=
 -----END PGP PUBLIC KEY BLOCK-----`;
 
 (async () => {
+    let output:string = "";
     if(Deno.args.length === 0) {
         console.error("No arguments provided");
         Deno.exit(1);
     }
-    const key:openpgp.Key = await openpgp.readKey({ armoredKey: publicKey });
+    const key:any = await openpgp.readKey({ armoredKey: publicKey });
     const filePath:string = Deno.args[0];
-    console.log(`Recieved file: ${filePath}`);
-    const input:Uint8Array = await Deno.readFile(filePath);
-    console.log(key.getKeys().map(k => k.getFingerprint()));
-    //const subKey:openpgp.Key = key.getKeys("4df1559239b254971bfa88b8b5a858979d6a8a4f");
+    output += `Recieved file: ${filePath}\n`;
+    const input:Uint8Array = await Deno.readFile("C:\\Users\\holde\\OneDrive\\JS Projects\\AutoEncrypter\\tsconfig.json");
     const encrypted:MaybeStream<Uint8Array> = await openpgp.encrypt({
         message: await openpgp.createMessage({binary: input, filename: filePath}),
         encryptionKeys: key,
         format: "binary"
     });
     await Deno.writeFile(filePath+".gpg", encrypted);
-    console.log(`Encrypted file: ${filePath}.gpg`);
+    output+= `Encrypted file: ${filePath}.gpg\n`;
+    await Deno.writeTextFile("output.txt",output );
 })();
