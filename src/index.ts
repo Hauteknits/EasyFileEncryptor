@@ -18,14 +18,14 @@ Dwc=
 
 (async () => {
     let output:string = "";
-    if(Deno.args.length === 0) {
+    if(Deno.args.length < 2) {
         console.error("No arguments provided");
         Deno.exit(1);
     }
     const key:any = await openpgp.readKey({ armoredKey: publicKey });
-    const filePath:string = Deno.args[0];
+    const filePath:string = Deno.args[1];
     output += `Recieved file: ${filePath}\n`;
-    const input:Uint8Array = await Deno.readFile("C:\\Users\\holde\\OneDrive\\JS Projects\\AutoEncrypter\\tsconfig.json");
+    const input:Uint8Array = await Deno.readFile(filePath);
     const encrypted:MaybeStream<Uint8Array> = await openpgp.encrypt({
         message: await openpgp.createMessage({binary: input, filename: filePath}),
         encryptionKeys: key,
@@ -33,5 +33,4 @@ Dwc=
     });
     await Deno.writeFile(filePath+".gpg", encrypted);
     output+= `Encrypted file: ${filePath}.gpg\n`;
-    await Deno.writeTextFile("output.txt",output );
 })();
