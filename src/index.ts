@@ -1,3 +1,5 @@
+
+//The node repo is broken, no fuckin clue why the mjs works with Deno but the node doesn't
 import * as openpgp from "../node_modules/openpgp/dist/openpgp.mjs";
 import {MaybeStream} from "openpgp";
 
@@ -17,7 +19,6 @@ Dwc=
 -----END PGP PUBLIC KEY BLOCK-----`;
 
 (async () => {
-    let output:string = "";
     if(Deno.args.length < 2) {
         console.error("No arguments provided");
         Deno.exit(1);
