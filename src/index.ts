@@ -25,7 +25,7 @@ Dwc=
     }
     const key:any = await openpgp.readKey({ armoredKey: publicKey });
     const filePath:string = Deno.args[1];
-    console.log(`Recieved file: ${filePath}`);
+    console.log(`Received file: ${filePath}`);
     const input:Uint8Array = await Deno.readFile(filePath);
     const encrypted:MaybeStream<Uint8Array> = await openpgp.encrypt({
         message: await openpgp.createMessage({binary: input, filename: filePath}),
