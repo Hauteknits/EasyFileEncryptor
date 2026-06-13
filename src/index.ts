@@ -20,8 +20,11 @@ Dwc=
 
 (async () => {
     if(Deno.args.length < 2) {
-        console.error("No arguments provided");
-        Deno.exit(1);
+        if(Deno.args.length == 0 || Deno.args[0].includes("encrypt.exe")){
+            console.error("No arguments provided");
+            Deno.exit(1);
+        }
+        else Deno.args[1] = Deno.args[0];
     }
     const key:any = await openpgp.readKey({ armoredKey: publicKey });
     const filePath:string = Deno.args[1];
